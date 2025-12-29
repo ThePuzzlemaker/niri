@@ -6,6 +6,7 @@ pub struct Gestures {
     pub dnd_edge_view_scroll: DndEdgeViewScroll,
     pub dnd_edge_workspace_switch: DndEdgeWorkspaceSwitch,
     pub hot_corners: HotCorners,
+    pub touchpad_horizontal_view_movement: TouchpadHorizontalViewMovement,
 }
 
 #[derive(knuffel::Decode, Debug, Default, Clone, Copy, PartialEq)]
@@ -16,6 +17,8 @@ pub struct GesturesPart {
     pub dnd_edge_workspace_switch: Option<DndEdgeWorkspaceSwitchPart>,
     #[knuffel(child)]
     pub hot_corners: Option<HotCorners>,
+    #[knuffel(child)]
+    pub touchpad_horizontal_view_movement: Option<TouchpadHorizontalViewMovementPart>,
 }
 
 impl MergeWith<GesturesPart> for Gestures {
@@ -24,6 +27,7 @@ impl MergeWith<GesturesPart> for Gestures {
             (self, part),
             dnd_edge_view_scroll,
             dnd_edge_workspace_switch,
+            touchpad_horizontal_view_movement
         );
         merge_clone!((self, part), hot_corners);
     }
@@ -109,4 +113,29 @@ pub struct HotCorners {
     pub bottom_left: bool,
     #[knuffel(child)]
     pub bottom_right: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TouchpadHorizontalViewMovement {
+    pub working_area_movement: f64,
+}
+
+impl Default for TouchpadHorizontalViewMovement {
+    fn default() -> Self {
+        Self {
+            working_area_movement: 1200.,
+        }
+    }
+}
+
+#[derive(knuffel::Decode, Debug, Clone, Copy, PartialEq)]
+pub struct TouchpadHorizontalViewMovementPart {
+    #[knuffel(child, unwrap(argument))]
+    pub working_area_movement: Option<FloatOrInt<0, 65535>>,
+}
+
+impl MergeWith<TouchpadHorizontalViewMovementPart> for TouchpadHorizontalViewMovement {
+    fn merge_with(&mut self, part: &TouchpadHorizontalViewMovementPart) {
+        merge!((self, part), working_area_movement);
+    }
 }

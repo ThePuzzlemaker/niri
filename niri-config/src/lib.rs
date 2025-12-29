@@ -1645,6 +1645,9 @@ mod tests {
                     bottom_left: false,
                     bottom_right: false,
                 },
+                touchpad_horizontal_view_movement: TouchpadHorizontalViewMovement {
+                    working_area_movement: 1200.0,
+                },
             },
             overview: Overview {
                 zoom: 0.5,
